@@ -24,7 +24,13 @@ Containerized Flask ML microservice with Docker and Kubernetes deployment, servi
 
 ## Getting Started
 
+The service uses Python 3.12. The shipped model is the original fitted regressor exported to compressed JSON (400 trees); it is not retrained and is no longer loaded with pickle. Source model: Git blob `e0174c620a396bdf195de1683f2bae1a60a9fea7`.
+
 ```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -q test_model_runtime
 python app.py              # Run locally
 ./run_docker.sh            # Run in Docker
 ./run_kubernetes.sh        # Deploy to K8s
