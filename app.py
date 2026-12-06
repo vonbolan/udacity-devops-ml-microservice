@@ -1,9 +1,10 @@
 from flask import Flask, request, jsonify
 from flask.logging import create_logger
 import logging
+from pathlib import Path
 
 import pandas as pd
-import joblib
+from model_runtime import load_model
 from sklearn.preprocessing import StandardScaler
 
 app = Flask(__name__)
@@ -67,5 +68,5 @@ def predict():
 
 if __name__ == "__main__":
     # load pretrained model as clf
-    clf = joblib.load("./model_data/boston_housing_prediction.joblib")
+    clf = load_model(Path(__file__).parent / "model_data" / "boston_housing_prediction.json.gz")
     app.run(host='0.0.0.0', port=80, debug=False) # specify port=80
